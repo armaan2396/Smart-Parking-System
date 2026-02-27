@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark Enterprise - Premium Parking Solution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+    <div>
+        <div class="logo">
+            <i class="fas fa-parking"></i>
+            <span>SmartPark</span>
+        </div>
+
+        <!-- Dark / Light Toggle -->
+        <div class="theme-toggle">
+            <i class="fas fa-moon"></i>
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+            <i class="fas fa-sun"></i>
+        </div>
+
+        <ul class="menu">
+            <li onclick="showSection('dashboard')" class="active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </li>
+            <li onclick="showSection('carwash')">
+                <i class="fas fa-soap"></i>
+                <span>Car Wash</span>
+            </li>
+            <li onclick="showSection('filling')">
+                <i class="fas fa-gas-pump"></i>
+                <span>Filling Station</span>
+            </li>
+            <li onclick="showSection('floors')">
+                <i class="fas fa-building"></i>
+                <span>Floor Management</span>
+            </li>
+            <li onclick="showSection('support')">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </li>
+            <li onclick="showSection('contact')">
+                <i class="fas fa-address-book"></i>
+                <span>Contact</span>
+            </li>
+            <li onclick="showAdminSection()">
+                <i class="fas fa-user-shield"></i>
+                <span>Administrator</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="profile-card">
+        <img src="https://ui-avatars.com/api/?name=Armaan+Sharma&background=2563eb&color=fff&bold=true" alt="Admin">
+        <div>
+            <h4>Armaan Sharma</h4>
+            <p>Administrator</p>
+        </div>
+    </div>
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboardSection">
+
+    <div class="topbar">
+        <div>
+            <h1>Parking Dashboard</h1>
+            <p id="greeting" class="greeting-text"></p>
+        </div>
+
+        <div class="advanced-clock">
+            <div class="time" id="clock"></div>
+            <div class="date" id="date"></div>
+        </div>
+    </div>
+
+    <section class="kpi-section">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-parking"></i></div>
+            <div>
+                <h4>Total Slots</h4>
+                <p>30</p>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-check-circle"></i></div>
+            <div>
+                <h4>Available</h4>
+                <p id="availableSlots">30</p>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-rupee-sign"></i></div>
+            <div>
+                <h4>Total Revenue</h4>
+                <p id="revenue">₹0</p>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-car"></i></div>
+            <div>
+                <h4>Occupied</h4>
+                <p id="occupiedSlots">0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-card">
+        <h3><i class="fas fa-calendar-plus"></i> Quick Booking</h3>
+        <div class="controls">
+            <div class="input-group">
+                <i class="fas fa-license"></i>
+                <input type="text" id="vehicleInput" placeholder="Vehicle Number">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-car-side"></i>
+                <select id="vehicleType">
+                    <option value="Car">🚗 Car (₹25)</option>
+                    <option value="Bike">🏍 Bike (₹15)</option>
+                    <option value="EV">⚡ EV (₹20)</option>
+                    <option value="Truck">🚚 Truck (₹40)</option>
+                    <option value="Bus">🚌 Bus (₹50)</option>
+                </select>
+            </div>
+            <button onclick="bookParking()" class="btn-primary">
+                <i class="fas fa-parking"></i> Book Now
+            </button>
+        </div>
+        <p class="floor-info"><i class="fas fa-info-circle"></i> Parking available on Floors 1-3</p>
+    </section>
+
+    <section id="parkingGrid" class="grid"></section>
+
+    <section class="analytics">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Revenue Trend</h3>
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Vehicle Distribution</h3>
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <canvas id="vehicleChart"></canvas>
+        </div>
+    </section>
+
+</div>
+
+
+<!-- ================= CAR WASH ================= -->
+<div id="carwashSection" class="hidden">
+
+    <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-spray-can-sparkles"></i> Premium Car Spa & Detailing</h2>
+        <p class="section-subtitle">Experience Next-Gen Smart Cleaning Services</p>
+    </div>
+
+    <div class="wash-grid">
+
+        <div class="wash-card" onclick="addWashService('Basic Wash',150)">
+            <div class="wash-icon"><i class="fas fa-water"></i></div>
+            <h3>Basic Wash</h3>
+            <p>Exterior Foam Cleaning + Quick Dry</p>
+            <div class="price-tag">₹150</div>
+            <div class="card-shine"></div>
+        </div>
+
+        <div class="wash-card premium" onclick="addWashService('Premium Wash',300)">
+            <div class="wash-icon"><i class="fas fa-bubbles"></i></div>
+            <h3>Premium Wash</h3>
+            <p>Interior + Exterior Deep Cleaning</p>
+            <div class="price-tag">₹300</div>
+            <div class="card-shine"></div>
+        </div>
+
+        <div class="wash-card luxury" onclick="addWashService('Luxury Detailing',500)">
+            <div class="wash-icon"><i class="fas fa-sparkles"></i></div>
+            <h3>Luxury Detailing</h3>
+            <p>Complete Car Spa + Polish + Wax</p>
+            <div class="price-tag">₹500</div>
+            <div class="card-shine"></div>
+        </div>
+
+    </div>
+
+    <div class="info-message">
+        <i class="fas fa-info-circle"></i>
+        <span>Vehicle must be parked before wash service</span>
+    </div>
+
+    <div class="cart-container">
+        <div class="cart-box animated-cart">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Selected Services</h3>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <ul id="washCart" class="cart-items"></ul>
+            <div class="cart-total">
+                <h3>Total Amount:</h3>
+                <h3>₹<span id="washTotal">0</span></h3>
+            </div>
+            <button class="confirm-btn" onclick="confirmWashBooking()">
+                <i class="fas fa-check-circle"></i> Confirm Booking
+            </button>
+        </div>
+    </div>
+
+    <div id="washHistory" class="history-section"></div>
+
+</div>
+
+<!-- ================= FILLING STATION ================= -->
+<div id="fillingSection" class="hidden">
+
+    <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-gas-pump"></i> Smart Fuel & EV Station</h2>
+        <p class="section-subtitle">Eco-Friendly Refueling Solutions</p>
+    </div>
+
+    <section class="kpi-section">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-coins"></i></div>
+            <div>
+                <h4>Total Fuel Revenue</h4>
+                <p id="fuelRevenue">₹0</p>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-fire"></i></div>
+            <div>
+                <h4>CNG Sessions</h4>
+                <p id="cngCount">0</p>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fas fa-bolt"></i></div>
+            <div>
+                <h4>EV Charging</h4>
+                <p id="evCount">0</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="info-message">
+        <i class="fas fa-info-circle"></i>
+        <span>Vehicle must be parked and type must match fuel type</span>
+    </div>
+
+    <div class="fuel-grid">
+        <div class="fuel-card cng" onclick="addFuel('CNG',80)">
+            <i class="fas fa-fire"></i>
+            <h3>CNG Refill</h3>
+            <p>Compressed Natural Gas (Cars/Trucks/Buses)</p>
+            <span class="fuel-price">₹80</span>
+        </div>
+
+        <div class="fuel-card ev" onclick="addFuel('EV',120)">
+            <i class="fas fa-bolt"></i>
+            <h3>EV Charging</h3>
+            <p>Fast Charging Station (EV Only)</p>
+            <span class="fuel-price">₹120</span>
+        </div>
+    </div>
+
+    <div id="fuelHistory" class="history-section"></div>
+
+    <section class="analytics">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Fuel Usage</h3>
+                <i class="fas fa-chart-donut"></i>
+            </div>
+            <canvas id="fuelChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Revenue Trend</h3>
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <canvas id="fuelRevenueChart"></canvas>
+        </div>
+    </section>
+
+</div>
+
+
+<!-- ================= FLOOR MANAGEMENT ================= -->
+<div id="floorsSection" class="hidden">
+
+    <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-building"></i> Smart Floor Control Center</h2>
+        <p class="section-subtitle">Real-time Floor Analytics & Management</p>
+    </div>
+
+    <div class="floor-grid">
+
+        <div class="floor-card" onclick="showFloor(1)">
+            <div class="floor-top">
+                <h3><i class="fas fa-layer-group"></i> Floor 1</h3>
+                <span class="status active">Parking</span>
+            </div>
+            <p>Parking Zone A</p>
+            <div class="progress-bar"><div style="width:0%"></div></div>
+            <div class="floor-stats">
+                <span><i class="fas fa-car"></i> <span class="floor-occupied">0</span>/6</span>
+                <span class="floor-revenue">₹0</span>
+            </div>
+        </div>
+
+        <div class="floor-card" onclick="showFloor(2)">
+            <div class="floor-top">
+                <h3><i class="fas fa-layer-group"></i> Floor 2</h3>
+                <span class="status active">Parking</span>
+            </div>
+            <p>Parking Zone B</p>
+            <div class="progress-bar"><div style="width:0%"></div></div>
+            <div class="floor-stats">
+                <span><i class="fas fa-car"></i> <span class="floor-occupied">0</span>/6</span>
+                <span class="floor-revenue">₹0</span>
+            </div>
+        </div>
+
+        <div class="floor-card" onclick="showFloor(3)">
+            <div class="floor-top">
+                <h3><i class="fas fa-layer-group"></i> Floor 3</h3>
+                <span class="status active">Parking</span>
+            </div>
+            <p>Parking Zone C</p>
+            <div class="progress-bar"><div style="width:0%"></div></div>
+            <div class="floor-stats">
+                <span><i class="fas fa-car"></i> <span class="floor-occupied">0</span>/6</span>
+                <span class="floor-revenue">₹0</span>
+            </div>
+        </div>
+
+        <div class="floor-card service" onclick="showFloor(4)">
+            <div class="floor-top">
+                <h3><i class="fas fa-layer-group"></i> Floor 4</h3>
+                <span class="status service">Service</span>
+            </div>
+            <p>Car Wash & EV Zone</p>
+            <div class="progress-bar"><div style="width:0%"></div></div>
+            <div class="floor-stats">
+                <span><i class="fas fa-soap"></i> <span class="floor-occupied">0</span>/6</span>
+                <span class="floor-revenue">₹0</span>
+            </div>
+        </div>
+
+        <div class="floor-card service" onclick="showFloor(5)">
+            <div class="floor-top">
+                <h3><i class="fas fa-layer-group"></i> Floor 5</h3>
+                <span class="status service">Service</span>
+            </div>
+            <p>Maintenance & Fuel</p>
+            <div class="progress-bar"><div style="width:0%"></div></div>
+            <div class="floor-stats">
+                <span><i class="fas fa-tools"></i> <span class="floor-occupied">0</span>/6</span>
+                <span class="floor-revenue">₹0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="floorDetails" class="floor-details hidden">
+        <div class="floor-analytics-card">
+            <h3><i class="fas fa-chart-bar"></i> Floor Analytics</h3>
+            <div id="floorInfo" class="floor-info-grid"></div>
+            <div class="floor-chart-box">
+                <canvas id="floorRevenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= SUPPORT ================= -->
+<div id="supportSection" class="hidden">
+
+    <div class="support-container">
+        <div class="support-header">
+            <i class="fas fa-headset"></i>
+            <h2>SmartPark Support Center</h2>
+            <p>Our AI assistant is available 24/7</p>
+        </div>
+
+        <button onclick="openChat()" class="chat-launch-btn">
+            <i class="fas fa-comment-dots"></i>
+            Start Live Chat
+        </button>
+
+        <!-- Chat Modal Inside Support Only -->
+        <div id="chatModal" class="chat-modal hidden">
+            <div class="chat-box">
+                <div class="chat-header">
+                    <div>
+                        <strong><i class="fas fa-robot"></i> SmartPark AI Support</strong>
+                        <div class="chat-status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                    </div>
+                    <button id="closeChatBtn" class="close-chat"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div id="chatMessages" class="chat-messages"></div>
+
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask anything about parking, fuel, wash...">
+                    <button onclick="sendMessage()" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= CONTACT ================= -->
+<div id="contactSection" class="hidden">
+
+    <div class="contact-container">
+        <div class="contact-header">
+            <i class="fas fa-address-card"></i>
+            <h2>Contact Information</h2>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <i class="fas fa-user-circle"></i>
+                <h3>Administrator</h3>
+                <p>Armaan Sharma</p>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Phone</h3>
+                <p>8091159269</p>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>armaan23sh@gmail.com</p>
+            </div>
+
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Location</h3>
+                <p>SmartPark Enterprise</p>
+            </div>
+        </div>
+
+        <div class="business-hours">
+            <h3><i class="fas fa-clock"></i> Business Hours</h3>
+            <p>Monday - Sunday: 24/7</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= ADMIN SECTION ================= -->
+<div id="adminSection" class="hidden">
+    <div class="admin-container">
+        <div class="admin-header">
+            <i class="fas fa-user-shield"></i>
+            <h2>Administrator Dashboard</h2>
+            <p>Secure System Management Panel</p>
+        </div>
+
+<!-- Admin Login Form (shown when not authenticated) -->
+<div id="adminLoginForm" class="admin-login-card">
+    <h3><i class="fas fa-lock"></i> Administrator Login</h3>
+    <div class="admin-login-form">
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Username</label>
+            <input type="text" id="adminUsername" placeholder="Enter username" value="admin">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-key"></i> Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter password">
+        </div>
+        <button onclick="adminLogin()" class="btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Login to Admin Panel
+        </button>
+        <!-- Removed the password hint line -->
+    </div>
+</div>
+
+        <!-- Admin Dashboard (shown after authentication) -->
+        <div id="adminDashboard" class="hidden">
+            <div class="admin-toolbar">
+                <h3><i class="fas fa-tachometer-alt"></i> System Overview</h3>
+                <button onclick="adminLogout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- System Summary Cards -->
+            <div class="admin-summary-grid">
+                <div class="summary-card">
+                    <i class="fas fa-parking"></i>
+                    <div>
+                        <h4>Total Revenue</h4>
+                        <p id="adminTotalRevenue">₹0</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-car"></i>
+                    <div>
+                        <h4>Parked Vehicles</h4>
+                        <p id="adminParkedCount">0</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-soap"></i>
+                    <div>
+                        <h4>Wash Bookings</h4>
+                        <p id="adminWashCount">0</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <i class="fas fa-gas-pump"></i>
+                    <div>
+                        <h4>Fuel Sessions</h4>
+                        <p id="adminFuelCount">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Details Table -->
+            <div class="admin-section">
+                <h3><i class="fas fa-truck"></i> Parked Vehicles Details</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Floor-Slot</th>
+                                <th>Vehicle Number</th>
+                                <th>Vehicle Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminVehicleTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Wash Bookings Table -->
+            <div class="admin-section">
+                <h3><i class="fas fa-soap"></i> Wash Booking History</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Services</th>
+                                <th>Vehicle</th>
+                                <th>Floor</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminWashTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Fuel Sessions Table -->
+            <div class="admin-section">
+                <h3><i class="fas fa-gas-pump"></i> Fuel Sessions History</h3>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Type</th>
+                                <th>Vehicle</th>
+                                <th>Floor</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminFuelTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Revenue Analytics -->
+            <div class="admin-section">
+                <h3><i class="fas fa-chart-line"></i> Revenue Breakdown</h3>
+                <div class="admin-revenue-grid">
+                    <div class="revenue-card">
+                        <h4>Parking Revenue</h4>
+                        <p id="adminParkingRevenue">₹0</p>
+                    </div>
+                    <div class="revenue-card">
+                        <h4>Wash Revenue</h4>
+                        <p id="adminWashRevenue">₹0</p>
+                    </div>
+                    <div class="revenue-card">
+                        <h4>Fuel Revenue</h4>
+                        <p id="adminFuelRevenue">₹0</p>
+                    </div>
+                    <div class="revenue-card total">
+                        <h4>Total System Revenue</h4>
+                        <p id="adminTotalRevenueDetail">₹0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export Data Button -->
+            <div class="admin-export">
+                <button onclick="exportAdminData()" class="export-btn">
+                    <i class="fas fa-download"></i> Export Data as JSON
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</main>
+</div>
+
+<!-- ================= WASH DETAILS MODAL ================= -->
+<div id="washDetailsModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-car"></i> Vehicle Details for Wash</h3>
+            <span class="close-modal" onclick="closeWashModal()"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><i class="fas fa-license"></i> Vehicle Number:</label>
+                <input type="text" id="washVehicleNumber" placeholder="Enter vehicle number" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-car-side"></i> Vehicle Type:</label>
+                <select id="washVehicleType">
+                    <option value="Car">🚗 Car</option>
+                    <option value="Bike">🏍 Bike</option>
+                    <option value="EV">⚡ EV</option>
+                    <option value="Truck">🚚 Truck</option>
+                    <option value="Bus">🚌 Bus</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-pen"></i> Additional Notes:</label>
+                <textarea id="washNotes" rows="3" placeholder="Any specific instructions..."></textarea>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <small>Vehicle must be parked in the parking area. Floor information will be auto-detected.</small>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="cancel-btn" onclick="closeWashModal()"><i class="fas fa-times"></i> Cancel</button>
+            <button class="confirm-btn" onclick="processWashBooking()"><i class="fas fa-check"></i> Confirm Booking</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FUEL DETAILS MODAL ================= -->
+<div id="fuelDetailsModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-gas-pump"></i> Vehicle Details for Refueling</h3>
+            <span class="close-modal" onclick="closeFuelModal()"><i class="fas fa-times"></i></span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><i class="fas fa-license"></i> Vehicle Number:</label>
+                <input type="text" id="fuelVehicleNumber" placeholder="Enter vehicle number" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-car-side"></i> Vehicle Type:</label>
+                <select id="fuelVehicleType">
+                    <option value="Car">🚗 Car</option>
+                    <option value="Bike">🏍 Bike</option>
+                    <option value="EV">⚡ EV</option>
+                    <option value="Truck">🚚 Truck</option>
+                    <option value="Bus">🚌 Bus</option>
+                </select>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <small>
+                    • Vehicle must be parked first<br>
+                    • CNG available for Cars, Trucks, Buses only<br>
+                    • EV charging for electric vehicles only<br>
+                    • Floor information will be auto-detected
+                </small>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="cancel-btn" onclick="closeFuelModal()"><i class="fas fa-times"></i> Cancel</button>
+            <button class="confirm-btn" onclick="processFuelBooking()"><i class="fas fa-check"></i> Confirm Refuel</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
